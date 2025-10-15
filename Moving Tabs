@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Move Tabs Example</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 30px;
+    }
+
+    .tab-container {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .tab {
+      padding: 10px 20px;
+      background-color: #4caf50;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .tab:hover {
+      background-color: #45a049;
+    }
+
+    button {
+      padding: 8px 15px;
+      border: none;
+      background-color: #2196f3;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #0b7dda;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Move Tabs Example</h2>
+
+  <div id="section1" class="tab-container">
+    <div class="tab">Home</div>
+    <div class="tab">About</div>
+    <div class="tab">Services</div>
+  </div>
+
+  <button onclick="moveTabs()">Move Tabs →</button>
+
+  <div id="section2" class="tab-container">
+    <!-- Tabs will move here -->
+  </div>
+
+  <script>
+    function moveTabs() {
+      const section1 = document.getElementById("section1");
+      const section2 = document.getElementById("section2");
+
+      // Move all tabs from section1 to section2
+      while (section1.firstChild) {
+        section2.appendChild(section1.firstChild);
+      }
+    }
+  </script>
+
+</body>
+</html>
